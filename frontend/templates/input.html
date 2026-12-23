@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="page-title">Input Data Pelanggan</h1>
+
+<fieldset class="form-fieldset">
+    <legend>Form Input Data</legend>
+
+    <form action="{{ url_for('create_rental') }}" method="post">
+        <p>
+            Nama Lengkap<br>
+            <input type="text" name="nama" value="{{ form.get('nama', '') }}" required>
+        </p>
+
+        <p>
+            Jenis Kelamin<br>
+            <input type="radio" name="jenis_kelamin" value="Laki-Laki" id="laki-laki"
+                   {% if form.get('jenis_kelamin', 'Laki-Laki') == 'Laki-Laki' %}checked{% endif %} required>
+            <label for="laki-laki">Laki-Laki</label>
+            <input type="radio" name="jenis_kelamin" value="Perempuan" id="perempuan"
+                   {% if form.get('jenis_kelamin') == 'Perempuan' %}checked{% endif %}>
+            <label for="perempuan">Perempuan</label>
+        </p>
+
+        <p>
+            Alamat Lengkap<br>
+            <textarea name="alamat" cols="50" rows="3" required>{{ form.get('alamat', '') }}</textarea>
+        </p>
+
+        <p>
+            Jenis Kendaraan<br>
+            <input type="radio" name="jenis_kendaraan" value="pickup" id="kendaraan-pickup"
+                   {% if form.get('jenis_kendaraan', 'pickup') == 'pickup' %}checked{% endif %} required>
+            <label for="kendaraan-pickup">Pick Up</label>
+            <input type="radio" name="jenis_kendaraan" value="minibus" id="kendaraan-minibus"
+                   {% if form.get('jenis_kendaraan') == 'minibus' %}checked{% endif %}>
+            <label for="kendaraan-minibus">Mini Bus</label>
+            <input type="radio" name="jenis_kendaraan" value="mpv" id="kendaraan-mpv"
+                   {% if form.get('jenis_kendaraan') == 'mpv' %}checked{% endif %}>
+            <label for="kendaraan-mpv">MPV</label>
+        </p>
+
+        <p>
+            Nomor Handphone<br>
+            <input type="text" name="no_hp" value="{{ form.get('no_hp', '') }}" required>
+        </p>
+
+        <p>
+            Jaminan<br>
+            <input type="text" name="jaminan" value="{{ form.get('jaminan', '') }}" required>
+        </p>
+
+        <p>
+            Harga<br>
+            <input type="radio" name="harga" value="RP.375.000" id="harga-pickup"
+                   {% if form.get('harga', 'RP.375.000') == 'RP.375.000' %}checked{% endif %} required>
+            <label for="harga-pickup">Sewa (Pick Up)</label>
+            <input type="radio" name="harga" value="RP.525.000" id="harga-minibus"
+                   {% if form.get('harga') == 'RP.525.000' %}checked{% endif %}>
+            <label for="harga-minibus">Sewa (Mini Bus)</label>
+            <input type="radio" name="harga" value="RP.600.000" id="harga-mpv"
+                   {% if form.get('harga') == 'RP.600.000' %}checked{% endif %}>
+            <label for="harga-mpv">Sewa (MPV)</label>
+        </p>
+
+        <p>
+            <input type="submit" value="Simpan" class="btn">
+            <input type="reset" value="Reset" class="btn" onclick="return confirm('hapus data yang telah diinput?')">
+        </p>
+    </form>
+</fieldset>
+
+<div class="center-actions">
+    <a href="{{ url_for('index') }}" class="back-link">&laquo; Back Tabel Data Pelanggan</a>
+</div>
+{% endblock %}

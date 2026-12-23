@@ -1,0 +1,134 @@
+body {
+    margin: 0;
+    padding: 24px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: #111;
+}
+
+.page-title {
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    margin-top: 24px;
+}
+
+.center-actions {
+    text-align: center;
+    margin: 12px 0 20px;
+}
+
+.center-actions a,
+.back-link {
+    color: #ffffff;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.center-actions a:hover,
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.top-bar {
+    width: 80%;
+    margin: 0 auto 12px;
+}
+
+.btn {
+    padding: 6px 14px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #f5f5f5;
+    font-size: 14px;
+}
+
+table.rental-table {
+    width: 80%;
+    margin: 0 auto;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+table.rental-table th,
+table.rental-table td {
+    border: 1px solid #444;
+    padding: 8px 10px;
+    text-align: left;
+}
+
+table.rental-table thead tr {
+    background-color: #36c2ff;
+}
+
+table.rental-table td.actions {
+    text-align: center;
+    white-space: nowrap;
+}
+
+.form-fieldset {
+    width: 50%;
+    min-width: 320px;
+    margin: 0 auto;
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 16px 24px;
+    border-radius: 6px;
+}
+
+.form-fieldset input[type="text"],
+.form-fieldset textarea {
+    width: 100%;
+    max-width: 420px;
+    padding: 6px 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+}
+
+.notes-fieldset {
+    width: 40%;
+    min-width: 300px;
+    margin: 24px auto 0;
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    border: 1px solid #cccccc;
+    padding: 10px 16px;
+    border-radius: 6px;
+}
+
+.alert-error {
+    width: 80%;
+    margin: 12px auto;
+    padding: 10px 14px;
+    background-color: #ffe5e5;
+    color: #900;
+    border: 1px solid #c00;
+    border-radius: 4px;
+}
+
+.footer-note {
+    text-align: center;
+    color: #ffffff;
+    margin-top: 28px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+@media print {
+    .no-print {
+        display: none;
+    }
+    body {
+        background: none !important;
+        color: #000;
+    }
+    .page-title,
+    .footer-note {
+        color: #000;
+        text-shadow: none;
+    }
+}

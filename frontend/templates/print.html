@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="top-bar no-print">
+    <a href="{{ url_for('index') }}" class="back-link">&laquo; Back</a>
+    <br><br>
+    <button type="button" class="btn" onclick="window.print();">Print</button>
+</div>
+
+<h1 class="page-title">DATA PELANGGAN SEWA MOBIL</h1>
+
+{% if error %}
+<div class="alert-error">{{ error }}</div>
+{% endif %}
+
+<table class="rental-table">
+    <thead>
+        <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>Jenis Kelamin</th>
+            <th>Alamat</th>
+            <th>Jenis Kendaraan</th>
+            <th>No Hp</th>
+            <th>Jaminan</th>
+            <th>Harga</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for data in rentals %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>{{ data.nama }}</td>
+            <td>{{ data.jenis_kelamin }}</td>
+            <td>{{ data.alamat }}</td>
+            <td>{{ data.jenis_kendaraan }}</td>
+            <td>{{ data.no_hp }}</td>
+            <td>{{ data.jaminan }}</td>
+            <td>{{ data.harga }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="8" style="text-align: center;">Belum ada data pelanggan.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p class="footer-note">Copyright &copy; By. Didin Syamsidin || Aplikasi Rental Mobil Sederhana</p>
+{% endblock %}

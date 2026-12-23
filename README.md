@@ -14,7 +14,7 @@ Migrated from PHP/MySQL to **Python (FastAPI + Flask) + PostgreSQL**.
 docker compose up --build
 ```
 
-- Web UI (Flask): http://localhost:5000
+- Web UI (Flask): http://localhost:5001
 - REST API & Swagger Docs (FastAPI): http://localhost:8000/docs
 
 ## Running Locally
